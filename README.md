@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/steamling-logo.svg" alt="Steamling logo" width="180">
+  <img src="assets/packages-banner.png" alt="The steamling, Steamling's little red dragon, sending signed parcels down a conveyor to a handheld" width="100%">
 </p>
 
 <h3 align="center">Steamling packages</h3>
@@ -20,7 +20,11 @@ Steamling is made of two kinds of packages. Around 900 come from Arch Linux ARM,
 each chip, the Steam session, Governor, the emulators and the small tools that tie it together.
 Those live here, and a handheld picks up new versions with a normal system update.
 
-There's nothing to download here by hand. pacman reads these releases directly.
+There's nothing to download here by hand. pacman reads these releases directly, and you install
+what's new the same way as any other update: **Governor → System → Install Updates** in game
+mode, the **Steamling Updater** in desktop mode, or `sudo pacman -Syu`.
+[Updating Steamling](https://github.com/Steamling/steamling/blob/main/docs/updating.md) covers
+it from the handheld's side.
 
 ## How it's laid out
 
@@ -56,7 +60,8 @@ Server = https://github.com/Steamling/packages/releases/download/shared
 ```
 
 They sit above the base on purpose: pacman takes a package from the first repo that has it, so
-Steamling's Mesa wins over Arch's.
+Steamling's Mesa wins over Arch's. On another chip family only the release name in the first
+`Server` line changes (`sm8250`, `sm8650` or `sm8750`).
 
 ## Can I trust these files?
 
