@@ -14,14 +14,19 @@
 
 ## What this is
 
-Steamling is made of two kinds of packages. Around 900 come from Arch Linux ARM, frozen in
+**Just using Steamling? You never need to come here.** Your handheld gets everything in this repo
+by itself when you update it. This page is for the curious, and for people building Steamling.
+
+Steamling is made of two kinds of packages (a package is one piece of software, packed up so the
+handheld can install it). Around 900 come from Arch Linux ARM, frozen in
 [Steamling/base](https://github.com/Steamling/base). The rest Steamling builds itself from the
 [main repo](https://github.com/Steamling/steamling): its own kernel, Mesa and gamescope tuned for
 each chip, the Steam session, Governor, the emulators and the small tools that tie it together.
 Those live here, and a handheld picks up new versions with a normal system update.
 
-There's nothing to download here by hand. pacman reads these releases directly, and you install
-what's new the same way as any other update: **Governor → System → Install Updates** in game
+There's nothing to download here by hand. The handheld's update tool (pacman, Arch Linux's
+package manager) reads these releases directly, and you install what's new the same way as any
+other update: **Governor → System → Install Updates** in game
 mode, the **Steamling Updater** in desktop mode, or `sudo pacman -Syu`.
 [Updating Steamling](https://github.com/Steamling/steamling/blob/main/docs/updating.md) covers
 it from the handheld's side.
@@ -33,7 +38,7 @@ The repo has no code, only releases, one per pacman repo:
 | Release | pacman repo | What's in it |
 | --- | --- | --- |
 | `sm8550` | `[steamling]` | packages built for the Snapdragon 8 Gen 2 handhelds (the Retroid Pocket 6 and others) |
-| `sm8250`, `sm8650`, `sm8750` | `[steamling]` | the same for the other chip families, as they get published |
+| `sm8250`, `sm8650`, `sm8750` | `[steamling]` | the same for the Snapdragon 865, 8 Gen 3 and 8 Elite handhelds |
 | `shared` | `[steamling-shared]` | packages that are the same on every handheld |
 | `sources` | (none) | copies of the old Arch Linux packages a few of ours are built from, which otherwise only the Arch Linux Archive keeps. The build reads these, not handhelds |
 
@@ -71,7 +76,8 @@ installed, or with the first update that adds this repo, so a package that wasn'
 refused.
 
 Some file names have a `_` where you'd expect a `:` (`mesa-2_26.3.1-3-aarch64.pkg.tar.zst`,
-for example). That's the package's epoch, and GitHub doesn't allow `:` in file names. Only the name
+for example). The `2:` part is a version prefix (an "epoch"), and GitHub doesn't allow `:` in file
+names. Only the name
 is different; the signature covers the contents.
 
 ## How packages get here
