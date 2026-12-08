@@ -21,7 +21,7 @@ Steamling is made of two kinds of packages (a package is one piece of software, 
 handheld can install it). Around 900 come from Arch Linux ARM, frozen in
 [Steamling/base](https://github.com/Steamling/base). The rest Steamling builds itself from the
 [main repo](https://github.com/Steamling/steamling): its own kernel, Mesa and gamescope tuned for
-each chip, the Steam session, Governor, the emulators and the small tools that tie it together.
+the Retroid Pocket 6's chip, the Steam session, Governor, the emulators and the small tools that tie it together.
 Those live here, and a handheld picks up new versions with a normal system update.
 
 There's nothing to download here by hand. The handheld's update tool (pacman, Arch Linux's
@@ -37,13 +37,12 @@ The repo has no code, only releases, one per pacman repo:
 
 | Release | pacman repo | What's in it |
 | --- | --- | --- |
-| `sm8550` | `[steamling]` | packages built for the Snapdragon 8 Gen 2 handhelds (the Retroid Pocket 6 and others) |
-| `sm8250`, `sm8650`, `sm8750` | `[steamling]` | the same for the Snapdragon 865, 8 Gen 3 and 8 Elite handhelds |
-| `shared` | `[steamling-shared]` | packages that are the same on every handheld |
+| `sm8550` | `[steamling]` | packages built for the Retroid Pocket 6 and Nova's Snapdragon 8 Gen 2 |
+| `shared` | `[steamling-shared]` | everything that isn't built for the chip |
 | `sources` | (none) | copies of the old Arch Linux packages a few of ours are built from, which otherwise only the Arch Linux Archive keeps. The build reads these, not handhelds |
 
-Each family gets its own release because the kernel, Mesa, gamescope and a few others are built
-differently for each chip under the same package name. Every package comes with a signature, and
+The chip's packages get their own release because the kernel, Mesa, gamescope and a few others
+are built for that chip. Every package comes with a signature, and
 each release also holds its database and the public key the packages are signed with
 (`steamling-repo.gpg`).
 
@@ -65,8 +64,7 @@ Server = https://github.com/Steamling/packages/releases/download/shared
 ```
 
 They sit above the base on purpose: pacman takes a package from the first repo that has it, so
-Steamling's Mesa wins over Arch's. On another chip family only the release name in the first
-`Server` line changes (`sm8250`, `sm8650` or `sm8750`).
+Steamling's Mesa wins over Arch's.
 
 ## Can I trust these files?
 
